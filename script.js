@@ -1,4 +1,4 @@
-// JJ WORLD website directory. Add or edit websites in this array.
+// Jay WORLD website directory. Add or edit websites in this array.
 const websites = [
   {name:"Amazon India",category:"Shopping",description:"Shop electronics, fashion, home essentials and more.",url:"https://www.amazon.in/",initials:"a",popular:true},
   {name:"Flipkart",category:"Shopping",description:"Explore mobiles, appliances, fashion and daily deals.",url:"https://www.flipkart.com/",initials:"F",popular:true},
@@ -55,7 +55,7 @@ const searchInput = $("#searchInput");
 let selectedCategory = "All";
 let selectedFilter = "all";
 let searchTerm = "";
-let favorites = JSON.parse(localStorage.getItem("jjworld-favorites") || "[]");
+let favorites = JSON.parse(localStorage.getItem("jayworld-favorites") || "[]");
 
 function renderCategories(){
   const categories = Object.keys(categoryMeta);
@@ -101,7 +101,7 @@ function renderSites(){
   siteGrid.querySelectorAll("[data-favorite]").forEach(button => button.addEventListener("click", () => {
     const name = button.dataset.favorite;
     favorites = favorites.includes(name) ? favorites.filter(item=>item!==name) : [...favorites,name];
-    localStorage.setItem("jjworld-favorites",JSON.stringify(favorites));
+    localStorage.setItem("jayworld-favorites",JSON.stringify(favorites));
     renderSites();
   }));
 }
@@ -124,9 +124,9 @@ $("#clearFilters").addEventListener("click", () => {
 $("#resetSearch").addEventListener("click", () => $("#clearFilters").click());
 $("#themeToggle").addEventListener("click", () => {
   document.body.classList.toggle("light");
-  localStorage.setItem("jjworld-theme",document.body.classList.contains("light")?"light":"dark");
+  localStorage.setItem("jayworld-theme",document.body.classList.contains("light")?"light":"dark");
 });
-if(localStorage.getItem("jjworld-theme")==="light") document.body.classList.add("light");
+if(localStorage.getItem("jayworld-theme")==="light") document.body.classList.add("light");
 $("#siteCount").textContent=websites.length+"+";
 $("#categoryCount").textContent=Object.keys(categoryMeta).length;
 $("#year").textContent=new Date().getFullYear();
